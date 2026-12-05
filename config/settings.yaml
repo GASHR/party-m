@@ -1,0 +1,34 @@
+# Configuración del framework Party-M. Cambiar valores aquí no requiere tocar el código.
+data_dir: data/raw
+output_dir: outputs
+
+# --- Reglas de negocio ---
+receipt_window_days: null            # null = sin ventana; la primera entrega válida cierra la línea
+closure_policy: first_valid_delivery
+min_sales_quantity: 0.0
+# RETRO DE LA PROFESORA (punto 4, criterios de elegibilidad): esta lista define qué pedidos
+# se consideran cerrados. Está aquí y no en el código para poder ajustarla sin programar.
+# Estados con resultado definitivo. Los pedidos en otros estados siguen abiertos:
+# no se usan para entrenar y el modelo los califica al final como pedidos por vigilar.
+closed_order_statuses:
+  - ENTREGADO
+  - ENTREGADO_SALDO_REINTEGRADO
+  - NO_ENTREGADO
+  - EVIDENCIA_INVALIDA
+  - RECIBIDO_ACLARACIONES
+  - RECEPCION_PARCIAL
+
+# --- Limpieza ---
+outlier_iqr_factor: 1.5              # atípico = por encima de Q3 + 1.5 * IQR (en escala logarítmica)
+winsor_quantile: 0.999               # tope superior para cantidades extremas
+
+# --- Modelado ---
+random_state: 42
+history_lag_days: 7                  # un pedido solo cuenta como historial 7 días después
+history_window_days: 30              # ventana reciente del historial
+test_fraction: 0.2                   # último 20 % del calendario para prueba
+cv_splits: 4                         # validación cruzada temporal
+cluster_k_min: 2
+cluster_k_max: 8
+min_store_lines: 30
+run_experiments: true                # pruebas con distintos parámetros

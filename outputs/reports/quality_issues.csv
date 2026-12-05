@@ -1,0 +1,5 @@
+﻿severity,dataset,rule,message,count
+WARNING,recepciones,required_values,Valores faltantes en fecha_recepcion,1834
+WARNING,pedidos,receipt_coverage,Líneas de pedido sin recepción,8482
+WARNING,recepciones,chronology,Recepciones con fecha anterior al pedido,69
+WARNING,ventas,sales_product_catalog,Productos de ventas ausentes del catálogo,915

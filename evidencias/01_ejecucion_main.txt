@@ -1,0 +1,54 @@
+$ python main.py
+# Ejecutado el 2026-12-04 18:01 con Python 3.14.7
+2026-12-04 17:59:06,945 | INFO | src.party_m.pipeline | Iniciando pipeline con datos en data/raw
+2026-12-04 17:59:07,319 | INFO | src.party_m.pipeline | Etapa carga terminada en 0.4 s
+2026-12-04 17:59:07,896 | INFO | src.party_m.pipeline | Validación terminada: 0 errores, 4 advertencias
+2026-12-04 17:59:07,896 | INFO | src.party_m.pipeline | Etapa validacion terminada en 0.6 s
+2026-12-04 17:59:10,054 | INFO | src.party_m.pipeline | Limpieza terminada: {'rules': 32, 'rules_with_changes': 19, 'affected_by_step': {'atipicos': 4817, 'duplicados': 6, 'faltantes': 60810, 'inconsistencias': 8852}}
+2026-12-04 17:59:10,055 | INFO | src.party_m.pipeline | Etapa limpieza terminada en 2.2 s
+2026-12-04 17:59:10,376 | INFO | src.party_m.pipeline | Etapa variables terminada en 0.3 s
+2026-12-04 17:59:11,140 | INFO | src.party_m.pipeline | Etapa exploracion terminada en 0.8 s
+2026-12-04 17:59:12,897 | INFO | src.party_m.pipeline | Tabla de modelado: 98939 entrenamiento, 25480 prueba, 3936 líneas abiertas
+2026-12-04 17:59:12,897 | INFO | src.party_m.pipeline | Etapa preprocesamiento terminada en 1.8 s
+2026-12-04 18:00:07,531 | INFO | src.party_m.pipeline | Mejor clasificador: bosque_aleatorio | mejor regresor: ridge | segmentos: 2
+2026-12-04 18:00:08,626 | INFO | src.party_m.pipeline | Etapa modelado terminada en 55.7 s
+2026-12-04 18:00:40,763 | INFO | src.party_m.pipeline | Etapa experimentos terminada en 32.1 s
+2026-12-04 18:00:40,845 | INFO | src.party_m.pipeline | Etapa recomendaciones terminada en 0.1 s
+2026-12-04 18:00:42,478 | INFO | src.party_m.pipeline | Pipeline terminado. Figuras generadas: 16
+
+==============================================================================
+RESUMEN DE LA EJECUCIÓN PARTY-M
+==============================================================================
+Calidad      : 0 errores, 4 advertencias
+Limpieza     : {'atipicos': 4817, 'duplicados': 6, 'faltantes': 60810, 'inconsistencias': 8852}
+Líneas       : 124,419 con resultado definitivo | 3,936 de pedidos abiertos
+Fill rate    : 83.9% ponderado | 20.3% de líneas incompletas
+Partición    : 98,939 entrenamiento | 25,480 prueba (corte 2026-07-09)
+------------------------------------------------------------------------------
+CLASIFICACIÓN (clase positiva = línea incompleta), conjunto de prueba
+             modelo  umbral  exactitud  precision  recall    f1  roc_auc
+         linea_base    0.05      0.207      0.207   1.000 0.344    0.500
+regresion_logistica    0.56      0.671      0.328   0.560 0.414    0.679
+   bosque_aleatorio    0.50      0.636      0.321   0.676 0.435    0.718
+  gradient_boosting    0.51      0.617      0.301   0.640 0.410    0.687
+Mejor modelo : bosque_aleatorio | F1 0.435 vs 0.344 de la línea base | ROC-AUC 0.718
+Matriz conf. : VN 12,641 | FP 7,554 | FN 1,713 | VP 3,572
+------------------------------------------------------------------------------
+REGRESIÓN (fill rate por línea), conjunto de prueba
+            modelo   mae  rmse     r2  roc_auc_como_alerta  rmse_entrenamiento  r2_entrenamiento
+linea_base_mediana 0.199 0.443 -0.252                0.500               0.437            -0.243
+             ridge 0.296 0.376  0.101                0.690               0.358             0.166
+ gradient_boosting 0.313 0.389  0.036                0.677               0.314             0.358
+Mejor modelo : ridge | R² 0.101 | RMSE 0.376
+------------------------------------------------------------------------------
+SEGMENTACIÓN : k = 2 | silhouette 0.299
+ segmento  tiendas  pedidos_promedio  fill_rate_ponderado  participacion_volumen  participacion_faltante
+        1      162            55.025                0.856                  0.907                   0.814
+        2       85            11.012                0.677                  0.093                   0.186
+------------------------------------------------------------------------------
+ALERTA       : 43.7% de líneas alertadas cubre 68.5% de las unidades faltantes
+Pedidos abiertos calificados: 368 (3,936 líneas)
+Figuras      : 16 en outputs/figures
+Tiempos (s)  : {'carga': 0.37, 'validacion': 0.58, 'limpieza': 2.16, 'variables': 0.32, 'exploracion': 0.76, 'preprocesamiento': 1.76, 'modelado': 55.73, 'experimentos': 32.14, 'recomendaciones': 0.08}
+Reporte      : outputs/reports/run_report.md | recomendaciones.md | figuras_interpretacion.md
+==============================================================================

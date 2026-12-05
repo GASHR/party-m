@@ -1,0 +1,842 @@
+{
+  "quality": {
+    "datasets": [
+      {
+        "dataset": "pedidos",
+        "rows": 133230,
+        "columns": 26
+      },
+      {
+        "dataset": "recepciones",
+        "rows": 124748,
+        "columns": 18
+      },
+      {
+        "dataset": "tiendas",
+        "rows": 354,
+        "columns": 19
+      },
+      {
+        "dataset": "productos",
+        "rows": 1609,
+        "columns": 20
+      },
+      {
+        "dataset": "ventas",
+        "rows": 76524,
+        "columns": 11
+      }
+    ],
+    "issues": 4,
+    "errors": 0,
+    "warnings": 4
+  },
+  "cleaning": {
+    "rules": 32,
+    "rules_with_changes": 19,
+    "affected_by_step": {
+      "atipicos": 4817,
+      "duplicados": 6,
+      "faltantes": 60810,
+      "inconsistencias": 8852
+    }
+  },
+  "exploration": {
+    "datasets": {
+      "pedidos": {
+        "rows": 133230,
+        "columns": 29
+      },
+      "recepciones": {
+        "rows": 124748,
+        "columns": 19
+      },
+      "tiendas": {
+        "rows": 354,
+        "columns": 19
+      },
+      "productos": {
+        "rows": 1603,
+        "columns": 20
+      },
+      "ventas": {
+        "rows": 76524,
+        "columns": 13
+      }
+    },
+    "order_lines": {
+      "eligible": 124419,
+      "fill_rate_mean": 0.8058029283891827,
+      "fill_rate_weighted": 0.8389342803918725,
+      "lines_with_post_closure_receipts": 0,
+      "post_closure_received_quantity": 0.0,
+      "open_lines": 3936,
+      "cancelled_lines": 4856,
+      "situations": {
+        "ENTREGADA_COMPLETA": 99217,
+        "NO_ENTREGADA_EN_PEDIDO_ENTREGADO": 19886,
+        "CANCELADA": 4856,
+        "ABIERTA": 3936,
+        "NO_ENTREGADA_PEDIDO_COMPLETO": 3653,
+        "ENTREGADA_PARCIAL": 1663,
+        "REGISTRO_INCOMPLETO": 19
+      },
+      "incomplete_records": 19,
+      "undelivered_order_lines": 3653,
+      "undelivered_orders": 459,
+      "incomplete_rate": 0.20255748720050795,
+      "share_complete": 0.7974425127994921,
+      "share_zero": 0.18919136144801035,
+      "share_partial": 0.013366125752497609,
+      "stores": 251,
+      "products": 1464,
+      "orders": 9867,
+      "date_min": "2025-08-25 16:18:31",
+      "date_max": "2026-08-14 19:51:32",
+      "median_delivery_days": 2.5037962962962963,
+      "share_delivery_over_3": 0.45656225218080887,
+      "share_delivery_over_7": 0.10814829500396511
+    },
+    "opportunities": {
+      "rows": 36782,
+      "categories": {
+        "ABASTECIDO_SIN_CONSUMO": 26643,
+        "SIN_CLASIFICAR": 7848,
+        "VENTA_SIN_ABASTECIMIENTO_REGISTRADO": 2253,
+        "NO_SURTIDO_CON_POTENCIAL": 38
+      }
+    },
+    "channels": [
+      {
+        "id_canal": "CEDIS",
+        "lineas": 51848,
+        "cantidad_solicitada": 1076350.0,
+        "cantidad_recibida": 881254.0,
+        "pct_lineas_incompletas": 0.19759682147816696,
+        "fill_rate": 0.8187429739397036,
+        "faltante": 195096.0,
+        "participacion_volumen": 0.11720088974024272
+      },
+      {
+        "id_canal": "CERVECERIA",
+        "lineas": 72571,
+        "cantidad_solicitada": 8107454.0,
+        "cantidad_recibida": 6823354.0,
+        "pct_lineas_incompletas": 0.20610161083628448,
+        "fill_rate": 0.841614889211829,
+        "faltante": 1284100.0,
+        "participacion_volumen": 0.8827991102597573
+      }
+    ]
+  },
+  "dataset": {
+    "train_rows": 98939,
+    "test_rows": 25480,
+    "open_rows": 3936,
+    "cutoff": "2026-07-09",
+    "train_incomplete_rate": 0.20130585512285348,
+    "test_incomplete_rate": 0.20741758241758243,
+    "numeric_features": [
+      "log_cantidad",
+      "log_precio",
+      "log_importe_linea",
+      "lineas_en_pedido",
+      "log_unidades_pedido",
+      "participacion_linea",
+      "mes_pedido",
+      "dia_semana_pedido",
+      "hora_pedido",
+      "antiguedad_tienda_dias",
+      "cantidad_atipica",
+      "hist_producto_tasa",
+      "hist_producto_lineas",
+      "rec_producto_tasa",
+      "hist_tienda_tasa",
+      "hist_tienda_lineas",
+      "rec_tienda_tasa",
+      "hist_tienda_producto_tasa",
+      "hist_tienda_producto_lineas",
+      "hist_region_producto_tasa",
+      "hist_region_producto_lineas",
+      "rec_region_producto_tasa",
+      "hist_canal_tasa",
+      "hist_canal_lineas"
+    ],
+    "categorical_features": [
+      "id_canal",
+      "aux_categoria_linea",
+      "aux_unidad_captura",
+      "region",
+      "subcategoria",
+      "tipo_envase"
+    ],
+    "notes": [
+      "Partición cronológica por fecha de pedido; todas las líneas de un pedido quedan del mismo lado.",
+      "Historial calculado solo con pedidos de al menos 7 días antes; ventana reciente de 30 días."
+    ]
+  },
+  "classification": {
+    "task": "clasificacion_linea_incompleta",
+    "status": "OK",
+    "best_model": "bosque_aleatorio",
+    "metrics": [
+      {
+        "modelo": "linea_base",
+        "umbral": 0.05,
+        "exactitud": 0.2074,
+        "precision": 0.2074,
+        "recall": 1.0,
+        "f1": 0.3436,
+        "roc_auc": 0.5,
+        "precision_promedio": 0.2074,
+        "vn": 0,
+        "fp": 20195,
+        "fn": 0,
+        "vp": 5285,
+        "f1_umbral_0.5": 0.0,
+        "recall_umbral_0.5": 0.0,
+        "precision_umbral_0.5": 0.0,
+        "roc_auc_entrenamiento": 0.5,
+        "f1_entrenamiento": 0.3351,
+        "roc_auc_validacion": 0.5,
+        "f1_validacion": 0.3926
+      },
+      {
+        "modelo": "regresion_logistica",
+        "umbral": 0.56,
+        "exactitud": 0.6711,
+        "precision": 0.3283,
+        "recall": 0.5601,
+        "f1": 0.414,
+        "roc_auc": 0.6794,
+        "precision_promedio": 0.4091,
+        "vn": 14139,
+        "fp": 6056,
+        "fn": 2325,
+        "vp": 2960,
+        "f1_umbral_0.5": 0.4026,
+        "recall_umbral_0.5": 0.65,
+        "precision_umbral_0.5": 0.2917,
+        "roc_auc_entrenamiento": 0.7493,
+        "f1_entrenamiento": 0.4718,
+        "roc_auc_validacion": 0.697,
+        "f1_validacion": 0.4631
+      },
+      {
+        "modelo": "bosque_aleatorio",
+        "umbral": 0.5,
+        "exactitud": 0.6363,
+        "precision": 0.321,
+        "recall": 0.6759,
+        "f1": 0.4353,
+        "roc_auc": 0.7179,
+        "precision_promedio": 0.4566,
+        "vn": 12641,
+        "fp": 7554,
+        "fn": 1713,
+        "vp": 3572,
+        "f1_umbral_0.5": 0.4353,
+        "recall_umbral_0.5": 0.6759,
+        "precision_umbral_0.5": 0.321,
+        "roc_auc_entrenamiento": 0.9172,
+        "f1_entrenamiento": 0.6712,
+        "roc_auc_validacion": 0.7221,
+        "f1_validacion": 0.4833
+      },
+      {
+        "modelo": "gradient_boosting",
+        "umbral": 0.51,
+        "exactitud": 0.6175,
+        "precision": 0.3013,
+        "recall": 0.6401,
+        "f1": 0.4097,
+        "roc_auc": 0.6869,
+        "precision_promedio": 0.4115,
+        "vn": 12350,
+        "fp": 7845,
+        "fn": 1902,
+        "vp": 3383,
+        "f1_umbral_0.5": 0.4102,
+        "recall_umbral_0.5": 0.6556,
+        "precision_umbral_0.5": 0.2984,
+        "roc_auc_entrenamiento": 0.8649,
+        "f1_entrenamiento": 0.6043,
+        "roc_auc_validacion": 0.7001,
+        "f1_validacion": 0.4762
+      }
+    ],
+    "cross_validation": [
+      {
+        "modelo": "linea_base",
+        "particiones": 4,
+        "f1_media": 0.0,
+        "f1_desv": 0.0,
+        "roc_auc_media": 0.5,
+        "roc_auc_desv": 0.0,
+        "precision_promedio_media": 0.1964,
+        "precision_promedio_desv": 0.0331
+      },
+      {
+        "modelo": "regresion_logistica",
+        "particiones": 4,
+        "f1_media": 0.4388,
+        "f1_desv": 0.0252,
+        "roc_auc_media": 0.7228,
+        "roc_auc_desv": 0.0247,
+        "precision_promedio_media": 0.4398,
+        "precision_promedio_desv": 0.0379
+      },
+      {
+        "modelo": "bosque_aleatorio",
+        "particiones": 4,
+        "f1_media": 0.4507,
+        "f1_desv": 0.0331,
+        "roc_auc_media": 0.7332,
+        "roc_auc_desv": 0.0215,
+        "precision_promedio_media": 0.4737,
+        "precision_promedio_desv": 0.0391
+      },
+      {
+        "modelo": "gradient_boosting",
+        "particiones": 4,
+        "f1_media": 0.4374,
+        "f1_desv": 0.0371,
+        "roc_auc_media": 0.7133,
+        "roc_auc_desv": 0.027,
+        "precision_promedio_media": 0.4541,
+        "precision_promedio_desv": 0.0394
+      }
+    ],
+    "notes": [
+      "Clase positiva = línea incompleta (recibió menos de lo solicitado).",
+      "Umbral de alerta elegido en validación interna (último 20 % del entrenamiento) maximizando F1.",
+      "Mejor modelo elegido por precisión promedio en validación cruzada temporal."
+    ],
+    "threshold": 0.5
+  },
+  "regression": {
+    "task": "regresion_fill_rate",
+    "status": "OK",
+    "best_model": "ridge",
+    "metrics": [
+      {
+        "modelo": "linea_base_mediana",
+        "mae": 0.1987,
+        "rmse": 0.4432,
+        "r2": -0.2515,
+        "roc_auc_como_alerta": 0.5,
+        "rmse_entrenamiento": 0.4368,
+        "r2_entrenamiento": -0.2432
+      },
+      {
+        "modelo": "ridge",
+        "mae": 0.2956,
+        "rmse": 0.3757,
+        "r2": 0.1006,
+        "roc_auc_como_alerta": 0.6897,
+        "rmse_entrenamiento": 0.3577,
+        "r2_entrenamiento": 0.1661
+      },
+      {
+        "modelo": "gradient_boosting",
+        "mae": 0.3131,
+        "rmse": 0.389,
+        "r2": 0.036,
+        "roc_auc_como_alerta": 0.6773,
+        "rmse_entrenamiento": 0.3139,
+        "r2_entrenamiento": 0.3579
+      }
+    ],
+    "cross_validation": [
+      {
+        "modelo": "linea_base_mediana",
+        "particiones": 4,
+        "mae_media": 0.1889,
+        "mae_desv": 0.033,
+        "rmse_media": 0.4305,
+        "rmse_desv": 0.0378,
+        "r2_media": -0.2383,
+        "r2_desv": 0.0514
+      },
+      {
+        "modelo": "ridge",
+        "particiones": 4,
+        "mae_media": 0.2504,
+        "mae_desv": 0.0286,
+        "rmse_media": 0.3587,
+        "rmse_desv": 0.0277,
+        "r2_media": 0.139,
+        "r2_desv": 0.0354
+      },
+      {
+        "modelo": "gradient_boosting",
+        "particiones": 4,
+        "mae_media": 0.2666,
+        "mae_desv": 0.0246,
+        "rmse_media": 0.3667,
+        "rmse_desv": 0.0224,
+        "r2_media": 0.0986,
+        "r2_desv": 0.0146
+      }
+    ],
+    "notes": [
+      "Objetivo = fill rate acotado a [0, 1]. Mejor modelo elegido por RMSE en validación cruzada temporal."
+    ]
+  },
+  "segmentation": {
+    "status": "OK",
+    "stores": 247,
+    "best_k": 2,
+    "k_selection": [
+      {
+        "k": 2,
+        "inercia": 1453.4644,
+        "silhouette": 0.2994,
+        "davies_bouldin": 1.5349,
+        "calinski_harabasz": 88.0801,
+        "tienda_min_por_grupo": 85
+      },
+      {
+        "k": 3,
+        "inercia": 1214.2446,
+        "silhouette": 0.2235,
+        "davies_bouldin": 1.4573,
+        "calinski_harabasz": 76.5366,
+        "tienda_min_por_grupo": 46
+      },
+      {
+        "k": 4,
+        "inercia": 1024.9082,
+        "silhouette": 0.2281,
+        "davies_bouldin": 1.3914,
+        "calinski_harabasz": 75.1662,
+        "tienda_min_por_grupo": 20
+      },
+      {
+        "k": 5,
+        "inercia": 918.6169,
+        "silhouette": 0.1975,
+        "davies_bouldin": 1.4036,
+        "calinski_harabasz": 69.6391,
+        "tienda_min_por_grupo": 20
+      },
+      {
+        "k": 6,
+        "inercia": 829.5855,
+        "silhouette": 0.2093,
+        "davies_bouldin": 1.2343,
+        "calinski_harabasz": 66.6082,
+        "tienda_min_por_grupo": 2
+      },
+      {
+        "k": 7,
+        "inercia": 759.5816,
+        "silhouette": 0.2018,
+        "davies_bouldin": 1.2463,
+        "calinski_harabasz": 64.0573,
+        "tienda_min_por_grupo": 2
+      },
+      {
+        "k": 8,
+        "inercia": 716.0756,
+        "silhouette": 0.1998,
+        "davies_bouldin": 1.3149,
+        "calinski_harabasz": 60.0738,
+        "tienda_min_por_grupo": 2
+      }
+    ],
+    "comparison": [
+      {
+        "enfoque": "kmeans",
+        "k": 2,
+        "silhouette": 0.2994,
+        "davies_bouldin": 1.5349,
+        "calinski_harabasz": 88.0801
+      },
+      {
+        "enfoque": "jerarquico_ward",
+        "k": 2,
+        "silhouette": 0.2854,
+        "davies_bouldin": 1.5845,
+        "calinski_harabasz": 82.2181
+      }
+    ],
+    "segments": [
+      {
+        "segmento": 1,
+        "tiendas": 162,
+        "unidades_solicitadas": 8329427.0,
+        "unidades_faltantes": 1203106.0,
+        "pedidos_promedio": 55.0247,
+        "unidades_por_pedido": 934.4208,
+        "skus_promedio": 170.2531,
+        "pct_lineas_incompletas": 0.1986,
+        "participacion_cerveza": 0.9543,
+        "participacion_cedis": 0.1285,
+        "fill_rate_ponderado": 0.8556,
+        "participacion_volumen": 0.9074,
+        "participacion_faltante": 0.8143
+      },
+      {
+        "segmento": 2,
+        "tiendas": 85,
+        "unidades_solicitadas": 849697.0,
+        "unidades_faltantes": 274426.0,
+        "pedidos_promedio": 11.0118,
+        "unidades_por_pedido": 907.7959,
+        "skus_promedio": 62.7882,
+        "pct_lineas_incompletas": 0.2447,
+        "participacion_cerveza": 0.944,
+        "participacion_cedis": 0.1401,
+        "fill_rate_ponderado": 0.677,
+        "participacion_volumen": 0.0926,
+        "participacion_faltante": 0.1857
+      }
+    ],
+    "pca_explained_variance": [
+      0.366,
+      0.2656
+    ],
+    "notes": [
+      "Tiendas con al menos 30 líneas de resultado definitivo.",
+      "Variables estandarizadas; k elegido por silhouette entre opciones con grupos de 5 o más tiendas."
+    ]
+  },
+  "experiments": [
+    {
+      "grupo": "variables",
+      "configuracion": "solo datos del pedido (sin historial)",
+      "filas_entrenamiento": 79151,
+      "filas_validacion": 19788,
+      "tasa_incompletas_validacion": 0.2442,
+      "roc_auc": 0.652,
+      "precision_promedio": 0.3868,
+      "f1": 0.4182,
+      "precision": 0.3382,
+      "recall": 0.5477
+    },
+    {
+      "grupo": "variables",
+      "configuracion": "con historial (configuración final)",
+      "filas_entrenamiento": 79151,
+      "filas_validacion": 19788,
+      "tasa_incompletas_validacion": 0.2442,
+      "roc_auc": 0.7221,
+      "precision_promedio": 0.4929,
+      "f1": 0.4833,
+      "precision": 0.408,
+      "recall": 0.5928
+    },
+    {
+      "grupo": "rezago_historial",
+      "configuracion": "rezago de 3 días",
+      "filas_entrenamiento": 79151,
+      "filas_validacion": 19788,
+      "tasa_incompletas_validacion": 0.2442,
+      "roc_auc": 0.7355,
+      "precision_promedio": 0.5172,
+      "f1": 0.4995,
+      "precision": 0.41,
+      "recall": 0.6389
+    },
+    {
+      "grupo": "rezago_historial",
+      "configuracion": "rezago de 14 días",
+      "filas_entrenamiento": 79151,
+      "filas_validacion": 19788,
+      "tasa_incompletas_validacion": 0.2442,
+      "roc_auc": 0.7003,
+      "precision_promedio": 0.4738,
+      "f1": 0.4616,
+      "precision": 0.3992,
+      "recall": 0.5471
+    },
+    {
+      "grupo": "bosque_aleatorio",
+      "configuracion": "hojas de 5 líneas (más flexible)",
+      "filas_entrenamiento": 79151,
+      "filas_validacion": 19788,
+      "tasa_incompletas_validacion": 0.2442,
+      "roc_auc": 0.7228,
+      "precision_promedio": 0.4996,
+      "f1": 0.4685,
+      "precision": 0.475,
+      "recall": 0.4622
+    },
+    {
+      "grupo": "bosque_aleatorio",
+      "configuracion": "hojas de 50 líneas (más rígido)",
+      "filas_entrenamiento": 79151,
+      "filas_validacion": 19788,
+      "tasa_incompletas_validacion": 0.2442,
+      "roc_auc": 0.7203,
+      "precision_promedio": 0.4941,
+      "f1": 0.4889,
+      "precision": 0.3976,
+      "recall": 0.6346
+    },
+    {
+      "grupo": "bosque_aleatorio",
+      "configuracion": "300 árboles",
+      "filas_entrenamiento": 79151,
+      "filas_validacion": 19788,
+      "tasa_incompletas_validacion": 0.2442,
+      "roc_auc": 0.7227,
+      "precision_promedio": 0.495,
+      "f1": 0.484,
+      "precision": 0.4116,
+      "recall": 0.5874
+    },
+    {
+      "grupo": "gradient_boosting",
+      "configuracion": "profundidad 3, tasa 0.05",
+      "filas_entrenamiento": 79151,
+      "filas_validacion": 19788,
+      "tasa_incompletas_validacion": 0.2442,
+      "roc_auc": 0.7144,
+      "precision_promedio": 0.49,
+      "f1": 0.4741,
+      "precision": 0.3604,
+      "recall": 0.6927
+    },
+    {
+      "grupo": "gradient_boosting",
+      "configuracion": "profundidad 6, tasa 0.08",
+      "filas_entrenamiento": 79151,
+      "filas_validacion": 19788,
+      "tasa_incompletas_validacion": 0.2442,
+      "roc_auc": 0.7001,
+      "precision_promedio": 0.4799,
+      "f1": 0.4754,
+      "precision": 0.4114,
+      "recall": 0.5628
+    },
+    {
+      "grupo": "gradient_boosting",
+      "configuracion": "profundidad 10, tasa 0.15",
+      "filas_entrenamiento": 79151,
+      "filas_validacion": 19788,
+      "tasa_incompletas_validacion": 0.2442,
+      "roc_auc": 0.6877,
+      "precision_promedio": 0.4746,
+      "f1": 0.4553,
+      "precision": 0.4333,
+      "recall": 0.4796
+    },
+    {
+      "grupo": "datos",
+      "configuracion": "solo canal CEDIS",
+      "filas_entrenamiento": 33152,
+      "filas_validacion": 8288,
+      "tasa_incompletas_validacion": 0.1988,
+      "roc_auc": 0.7426,
+      "precision_promedio": 0.4681,
+      "f1": 0.4647,
+      "precision": 0.4204,
+      "recall": 0.5194
+    },
+    {
+      "grupo": "datos",
+      "configuracion": "solo canal CERVECERIA",
+      "filas_entrenamiento": 46437,
+      "filas_validacion": 11610,
+      "tasa_incompletas_validacion": 0.2718,
+      "roc_auc": 0.7154,
+      "precision_promedio": 0.5258,
+      "f1": 0.5087,
+      "precision": 0.4278,
+      "recall": 0.6274
+    },
+    {
+      "grupo": "etiqueta",
+      "configuracion": "sin pedidos cerrados sin entrega",
+      "filas_entrenamiento": 77132,
+      "filas_validacion": 19283,
+      "tasa_incompletas_validacion": 0.208,
+      "roc_auc": 0.7576,
+      "precision_promedio": 0.5027,
+      "f1": 0.4877,
+      "precision": 0.4419,
+      "recall": 0.5441
+    }
+  ],
+  "decisions": {
+    "alert_impact": {
+      "modelo": "bosque_aleatorio",
+      "umbral": 0.5,
+      "lineas_prueba": 25480,
+      "lineas_alertadas": 11126,
+      "pct_lineas_alertadas": 0.4366562009419152,
+      "unidades_faltantes_prueba": 414524.0,
+      "unidades_faltantes_alertadas": 284003.0,
+      "pct_faltante_capturado": 0.6851304146442667,
+      "tasa_falla_decil_mayor_riesgo": 0.5416012558869702,
+      "tasa_falla_general": 0.20741758241758243
+    },
+    "open_orders_scored": 368,
+    "open_lines_scored": 3936,
+    "recommendations": [
+      {
+        "prioridad": 1,
+        "decision": "Usar el modelo como lista de priorización diaria, no como pronóstico exacto",
+        "evidencia": "En el periodo de prueba, el 10 % de líneas con mayor riesgo falló 54.2 % de las veces, 2.6 veces la tasa general (20.7 %). ROC-AUC 0.72.",
+        "accion": "Antes de liberar la ruta, el área de abasto revisa existencias de las líneas con mayor riesgo y avisa a la tienda o propone un sustituto.",
+        "limite": "De cada 10 alertas con el umbral actual, unas 3 son fallas reales; no debe usarse para cancelar líneas en automático."
+      },
+      {
+        "prioridad": 2,
+        "decision": "Fijar el umbral de alerta según la capacidad de revisión del equipo",
+        "evidencia": "Con umbral 0.50 se alerta 43.7 % de las líneas y se cubre 68.5 % de las unidades faltantes.",
+        "accion": "Empezar con un umbral alto (0.65 a 0.70) que genera pocas alertas muy confiables y bajarlo conforme el equipo absorba la carga.",
+        "limite": "El umbral se eligió maximizando F1; si una falla cuesta mucho más que una revisión, conviene bajarlo, y eso requiere estimar ambos costos."
+      },
+      {
+        "prioridad": 3,
+        "decision": "Atender primero los pedidos abiertos con más unidades en riesgo",
+        "evidencia": "Se calificaron 3,936 líneas de 368 pedidos abiertos; 1,598 líneas superan el umbral. El pedido [id omitido] acumula 9,634 unidades esperadas en riesgo.",
+        "accion": "Usar pedidos_abiertos_riesgo.csv como lista de seguimiento del día.",
+        "limite": "Son estimaciones sobre pedidos sin resultado: no se pueden verificar hasta que cierren."
+      },
+      {
+        "prioridad": 4,
+        "decision": "Concentrar la negociación de inventario en pocos productos",
+        "evidencia": "Los 20 productos con más faltante concentran 66.3 % de las unidades no surtidas (de 1,464 productos pedidos).",
+        "accion": "Revisar con el proveedor o el CEDIS la disponibilidad de esos productos y definir inventario de seguridad o sustitutos.",
+        "limite": "El faltante en unidades favorece a productos de alto volumen; debe leerse junto con su porcentaje de líneas incompletas."
+      },
+      {
+        "prioridad": 5,
+        "decision": "Dar un trato distinto a cada segmento de tiendas",
+        "evidencia": "Segmento 2: 85 tiendas, fill rate 67.7 %, 11 pedidos promedio. Segmento 1: 162 tiendas, 90.7 % del volumen, fill rate 85.6 %.",
+        "accion": "Acompañar a las tiendas del segmento 2 (confirmar pedidos y causas de no entrega) y proteger el surtido del segmento 1, donde está el volumen.",
+        "limite": "Silhouette de 0.30: hay tiendas intermedias; el segmento orienta, no etiqueta de forma definitiva."
+      },
+      {
+        "prioridad": 6,
+        "decision": "No usar la regresión del fill rate por línea para decidir",
+        "evidencia": "El mejor regresor explica muy poco (R² 0.10, RMSE 0.38) porque el resultado es de todo o nada.",
+        "accion": "Reportar el fill rate como indicador agregado (canal, región, mes) y usar la clasificación para la alerta por línea.",
+        "limite": "La regresión podría retomarse a nivel agregado, por ejemplo fill rate semanal por producto, con más historia."
+      },
+      {
+        "prioridad": 7,
+        "decision": "Validar en campo las señales de venta sin abastecimiento registrado",
+        "evidencia": "2,253 combinaciones tienda-producto venden sin pedido registrado y 38 se pidieron, no se surtieron y aun así registran venta.",
+        "accion": "Tomar una muestra de esas combinaciones y confirmar con la tienda el origen del producto antes de concluir compra externa.",
+        "limite": "Las ventas cubren solo una parte de las tiendas y no se cuenta con inventario inicial ni otras entradas."
+      }
+    ]
+  },
+  "model": {
+    "status": "OK",
+    "best_model": "bosque_aleatorio",
+    "train_rows": 98939,
+    "test_rows": 25480
+  },
+  "figures": [
+    {
+      "path": "outputs/figures/fill_rate_por_canal.png",
+      "title": "Cumplimiento ponderado por canal",
+      "interpretation": "CEDIS tiene el menor cumplimiento (81.9 %), pero CERVECERIA concentra 88.3 % del volumen y por eso el mayor faltante en unidades (1,284,100). La diferencia porcentual entre canales es pequeña: el canal por sí solo no explica el incumplimiento."
+    },
+    {
+      "path": "outputs/figures/distribucion_fill_rate.png",
+      "title": "Distribución del cumplimiento por línea de pedido",
+      "interpretation": "El cumplimiento es casi de todo o nada: 79.7 % de las líneas llega completa, 18.9 % no llega y solo 1.3 % llega parcial. Por eso un modelo que estime un porcentaje (regresión) tiene poco que aprender y la pregunta útil es de clasificación: ¿esta línea llegará incompleta?"
+    },
+    {
+      "path": "outputs/figures/tendencia_mensual.png",
+      "title": "Volumen de líneas y cumplimiento por mes",
+      "interpretation": "El volumen crece de forma sostenida y el cumplimiento se mueve entre 77.2 % (2026-08) y 90.9 % (2026-02) en los meses con más operación. Los primeros meses tienen muy pocas líneas, así que sus porcentajes no son comparables. Con un solo año de datos no se puede afirmar estacionalidad."
+    },
+    {
+      "path": "outputs/figures/cantidad_solicitada_atipicos.png",
+      "title": "Cantidad solicitada por línea y valores atípicos",
+      "interpretation": "La línea típica pide 24 unidades, pero existen líneas de hasta 7,200. La regla de rango intercuartílico marcó 100 líneas como atípicas. Son pedidos válidos de alto volumen, por lo que se conservan: solo se marcan y se usa una versión acotada y en logaritmo para que no dominen el entrenamiento."
+    },
+    {
+      "path": "outputs/figures/incompletas_region_categoria.png",
+      "title": "Porcentaje de líneas incompletas por región y categoría",
+      "interpretation": "El incumplimiento no es parejo: va de 11.3 % (CENTRO 2, MERCADERIA) a 36.7 % (CENTRO 2, CERVEZA). La combinación de región y categoría separa mejor el riesgo que el canal solo, lo que justifica incluir la región y el historial regional del producto como variables del modelo."
+    },
+    {
+      "path": "outputs/figures/oportunidades_por_tipo.png",
+      "title": "Casos identificados por tipo de oportunidad",
+      "interpretation": "Predominan las combinaciones abastecidas sin venta registrada (26,643), efecto esperado porque las ventas solo cubren una parte de las tiendas. Las señales accionables son las de venta sin abastecimiento registrado (2,253) y no surtido con potencial (38); son candidatos a revisión, no pruebas de compra externa."
+    },
+    {
+      "path": "outputs/figures/correlacion_variables.png",
+      "title": "Correlación entre variables del modelo y la línea incompleta",
+      "interpretation": "Las variables más asociadas con una línea incompleta son las de historial: rec_region_producto_tasa (+0.29), hist_region_producto_tasa (+0.26), rec_producto_tasa (+0.25). Las variables del propio pedido (cantidad, precio, calendario) tienen correlación cercana a cero. Ninguna relación individual es fuerte, lo que anticipa un modelo de capacidad predictiva moderada y explica por qué el historial es indispensable."
+    },
+    {
+      "path": "outputs/figures/comparacion_modelos_clasificacion.png",
+      "title": "Comparación de modelos de clasificación en el conjunto de prueba",
+      "interpretation": "Bosque aleatorio obtiene el mejor equilibrio: F1 de 0.44 y ROC-AUC de 0.72, contra F1 de 0.34 y ROC-AUC de 0.50 de la línea base, que equivale a alertar todas las líneas. La línea base tiene recall perfecto solo porque alerta todo; su precisión es la frecuencia natural del problema. Los tres modelos entrenados ordenan mejor el riesgo, y la ventaja del bosque aleatorio sobre la regresión logística es moderada."
+    },
+    {
+      "path": "outputs/figures/matriz_confusion.png",
+      "title": "Matriz de confusión del modelo Bosque aleatorio",
+      "interpretation": "De 5,285 líneas que realmente llegaron incompletas, el modelo anticipó 3,572 (recall de 67.6 %) y dejó pasar 1,713. A cambio emitió 7,554 alertas sobre líneas que sí llegaron completas: de cada 10 alertas, cerca de 3 son fallas reales (precisión de 32.1 %). La exactitud global no es la métrica adecuada aquí, porque predecir siempre «completa» acertaría en 8 de cada 10 líneas sin detectar ninguna falla."
+    },
+    {
+      "path": "outputs/figures/curvas_roc_pr.png",
+      "title": "Curvas ROC y precisión-recall de los modelos",
+      "interpretation": "Todas las curvas entrenadas quedan por encima de la diagonal del azar. Bosque aleatorio alcanza ROC-AUC de 0.72 y precisión promedio de 0.46, el doble de la frecuencia natural de fallas (0.21, línea punteada). En la curva precisión-recall se ve que las alertas más seguras del modelo son muy confiables, pero la precisión cae conforme se intenta detectar más fallas: el modelo sirve para priorizar, no para detectar todo."
+    },
+    {
+      "path": "outputs/figures/umbral_alerta.png",
+      "title": "Efecto del umbral de alerta sobre precisión, recall y carga de trabajo",
+      "interpretation": "El umbral es una decisión de negocio, no técnica. Con el umbral elegido (0.50) se alerta 43.7 % de las líneas y se detecta 67.6 % de las fallas. Si el equipo solo puede revisar pocas líneas, un umbral de 0.70 reduce las alertas a 10.1 % de las líneas con precisión de 54.0 %, aunque solo cubre 26.2 % de las fallas."
+    },
+    {
+      "path": "outputs/figures/importancia_variables.png",
+      "title": "Variables con mayor aporte al modelo de clasificación",
+      "interpretation": "Las tres variables más importantes son Producto en la región, últimos 30 días, Producto, últimos 30 días (tasa) y Historial tienda-producto (tasa). Las variables de historial concentran 84 % de la importancia de este grupo: lo que mejor anticipa una falla es que ese producto ya haya fallado antes, sobre todo en la misma tienda o región y en las últimas semanas. El tamaño, el precio y la fecha del pedido aportan poco. La importancia indica asociación útil para predecir, no la causa de la falla."
+    },
+    {
+      "path": "outputs/figures/regresion_diagnostico.png",
+      "title": "Diagnóstico del enfoque de regresión sobre el fill rate",
+      "interpretation": "El mejor regresor (Ridge) alcanza R² de 0.10 y RMSE de 0.38: explica muy poca variación. Además su MAE (0.30) es peor que el de la línea base (0.20), porque la mediana (100 %) acierta exacto en la mayoría de las líneas. Las predicciones de líneas que llegaron y que no llegaron se traslapan ampliamente. Esto confirma que estimar un porcentaje no es el planteamiento adecuado para un resultado de todo o nada."
+    },
+    {
+      "path": "outputs/figures/segmentacion_seleccion_k.png",
+      "title": "Selección del número de segmentos de tiendas",
+      "interpretation": "El silhouette más alto se obtiene con k = 2 (0.30); con más grupos baja y aparecen grupos de muy pocas tiendas. La inercia no muestra un codo marcado. Un silhouette de 0.30 indica una estructura real pero con traslape: los segmentos son una guía de trato, no fronteras rígidas. El agrupamiento jerárquico con el mismo k obtiene 0.29, por lo que la estructura no depende del algoritmo."
+    },
+    {
+      "path": "outputs/figures/segmentacion_pca.png",
+      "title": "Tiendas segmentadas en el plano de componentes principales",
+      "interpretation": "Cada punto es una tienda y su tamaño representa las unidades que pidió. Los dos componentes resumen 63% de la variación de las ocho variables del perfil. Los segmentos se separan sobre todo a lo largo del primer componente, asociado con el volumen y la frecuencia de compra; en la frontera hay tiendas intermedias, coherente con el silhouette moderado."
+    },
+    {
+      "path": "outputs/figures/segmentacion_perfil.png",
+      "title": "Perfil de los segmentos de tiendas",
+      "interpretation": "El segmento 1 reúne 162 tiendas que compran con frecuencia (55 pedidos en promedio) y concentra 91 % del volumen con fill rate de 86 %. El segmento 2 agrupa 85 tiendas de compra esporádica (11 pedidos) con el peor cumplimiento (68 %): aporta 9 % del volumen pero 19 % del faltante. Son tiendas con poca historia, donde además el modelo predictivo tiene menos información."
+    }
+  ],
+  "analysis_period": {
+    "start": "2026-03-18 00:00:00",
+    "end": "2026-08-17 22:01:37"
+  },
+  "timings_seconds": {
+    "carga": 0.36,
+    "validacion": 0.52,
+    "limpieza": 2.15,
+    "variables": 0.34,
+    "exploracion": 0.77,
+    "preprocesamiento": 1.85,
+    "modelado": 48.56,
+    "experimentos": 29.3,
+    "recomendaciones": 0.09
+  },
+  "assumptions": [
+    "La línea se cierra con la primera entrega válida registrada; si es parcial, no se crea un resurtido automático para completar el faltante.",
+    "Un pedido posterior del mismo producto se interpreta como una nueva demanda independiente, no como continuación de la línea anterior.",
+    "Recepciones posteriores para la misma línea se conservan como anomalías y no se suman al fill_rate.",
+    "Solo los pedidos en un estado final entran al entrenamiento; los pedidos abiertos se califican con el modelo pero no se usan como ejemplos.",
+    "El modelo usa únicamente información disponible al capturar el pedido; el historial se toma de pedidos con al menos el rezago configurado.",
+    "Las ventas se comparan solo dentro del periodo común entre ventas y pedidos.",
+    "Venta sin abastecimiento registrado es un candidato de análisis, no una prueba de compra externa."
+  ]
+}

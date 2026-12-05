@@ -1,0 +1,33 @@
+﻿dataset,step,rule,affected,detail
+pedidos,duplicados,fila_identica,0,Se conserva la primera aparición
+pedidos,duplicados,llave_repetida:id_pedido+id_linea,0,Se conserva la primera aparición
+pedidos,inconsistencias,etiqueta_homologada:aux_categoria_linea,781,Mayúsculas y equivalencias (p. ej. MERCADERIAS -> MERCADERIA)
+pedidos,inconsistencias,codigo_producto_sin_ceros_izquierda,153,Evita que un mismo producto cuente como dos
+pedidos,inconsistencias,codigo_tienda_homologado,2808,Se quitan espacios alrededor del guion
+pedidos,inconsistencias,cantidad_negativa:cantidad_solicitada,0,Se convierte en nulo
+pedidos,inconsistencias,cantidad_negativa:cantidad_cancelada,0,Se convierte en nulo
+recepciones,duplicados,fila_identica,0,Se conserva la primera aparición
+recepciones,duplicados,llave_repetida:id_recepcion+id_linea,0,Se conserva la primera aparición
+recepciones,inconsistencias,codigo_producto_sin_ceros_izquierda,142,Evita que un mismo producto cuente como dos
+recepciones,inconsistencias,codigo_tienda_homologado,2334,Se quitan espacios alrededor del guion
+recepciones,inconsistencias,cantidad_negativa:cantidad_recibida,0,Se convierte en nulo
+tiendas,duplicados,fila_identica,0,Se conserva la primera aparición
+tiendas,duplicados,llave_repetida:id_tienda,0,Se conserva la primera aparición
+tiendas,inconsistencias,codigo_tienda_homologado,10,Se quitan espacios alrededor del guion
+productos,duplicados,fila_identica,0,Se conserva la primera aparición
+productos,duplicados,llave_repetida:id_producto,1,Se conserva la primera aparición
+productos,inconsistencias,codigo_producto_sin_ceros_izquierda,10,Evita que un mismo producto cuente como dos
+productos,duplicados,llave_repetida_tras_homologar,5,Mismo código con y sin ceros a la izquierda
+ventas,duplicados,fila_identica,0,Se conserva la primera aparición
+ventas,inconsistencias,codigo_producto_sin_ceros_izquierda,2614,Evita que un mismo producto cuente como dos
+ventas,inconsistencias,cantidad_negativa:cantidad_vendida,0,Se convierte en nulo
+pedidos,faltantes,precio_unitario_cero_o_vacio,382,"Mediana del producto; si no existe, de la categoría"
+pedidos,faltantes,unidad_captura_vacia,58521,Etiqueta NO_CAPTURADA
+recepciones,faltantes,entrega_sin_fecha,4,Fecha estimada = pedido + mediana de días de entrega del canal
+recepciones,faltantes,no_entregada_sin_fecha,1830,Se conserva sin fecha: no hubo entrega que fechar
+productos,faltantes,subcategoria_vacia,73,Etiqueta SIN_SUBCATEGORIA
+tiendas,faltantes,region_vacia,0,Etiqueta SIN_REGION
+pedidos,atipicos,cantidad_solicitada_fuera_de_rango_iqr,111,"Marcadas (no eliminadas). Límite en unidades: 2,293"
+pedidos,atipicos,cantidad_solicitada_acotada_p99.9,133,"Columna auxiliar acotada a 2,088 unidades"
+ventas,atipicos,cantidad_vendida_fuera_de_rango_iqr,4508,Marcadas (no eliminadas). Límite en unidades: 19
+ventas,atipicos,cantidad_vendida_acotada_p99.9,65,Columna auxiliar acotada a 192 unidades

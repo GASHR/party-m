@@ -1,0 +1,28 @@
+$ python -m pytest -v
+============================= test session starts ==============================
+platform darwin -- Python 3.14.7, pytest-8.4.2, pluggy-1.7.0 -- /Volumes/H-Dev/Proyectos/Academicos/maestria/pythonE2/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Volumes/H-Dev/Proyectos/Academicos/maestria/pythonE2
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.14.9
+collecting ... collected 16 items
+
+tests/test_data_cleaner.py::test_cleaner_removes_duplicates_and_logs_them PASSED [  6%]
+tests/test_data_cleaner.py::test_cleaner_homologates_labels_and_codes PASSED [ 12%]
+tests/test_data_cleaner.py::test_cleaner_imputes_price_and_missing_delivery_date PASSED [ 18%]
+tests/test_data_cleaner.py::test_cleaner_flags_outliers_without_dropping_rows PASSED [ 25%]
+tests/test_data_cleaner.py::test_cleaner_does_not_modify_raw_bundle PASSED [ 31%]
+tests/test_data_validator.py::test_validator_detects_missing_receipt_coverage_and_negative_quantity PASSED [ 37%]
+tests/test_feature_builder.py::test_fill_rate_uses_received_quantity_and_keeps_unreceived_at_zero PASSED [ 43%]
+tests/test_feature_builder.py::test_opportunity_categories_are_explicit PASSED [ 50%]
+tests/test_feature_builder.py::test_first_valid_delivery_closes_line_and_does_not_accumulate_later_delivery PASSED [ 56%]
+tests/test_feature_builder.py::test_line_situation_separates_open_undelivered_and_incomplete_records PASSED [ 62%]
+tests/test_modeling.py::test_split_is_chronological_and_keeps_orders_together PASSED [ 68%]
+tests/test_modeling.py::test_history_never_uses_recent_or_future_outcomes PASSED [ 75%]
+tests/test_modeling.py::test_first_days_have_no_history PASSED           [ 81%]
+tests/test_modeling.py::test_classification_beats_baseline_on_learnable_signal PASSED [ 87%]
+tests/test_modeling.py::test_evaluator_classification_metrics_match_manual_count PASSED [ 93%]
+tests/test_modeling.py::test_segmenter_separates_big_and_small_stores PASSED [100%]
+
+============================== 16 passed in 7.68s ==============================

@@ -1,0 +1,102 @@
+$ git log --stat
+# Repositorio git local del proyecto. Se inicializó al cierre (2026-12-04); el proceso previo está en docs/bitacora.md.
+commit 3998ce0503aa1e18d688bc7c7a5a68b5406f1a62
+Autor: GASHR
+Fecha: 2026-12-04 21:33
+
+    Proyecto final Party-M: framework modular de machine learning para abastecimiento
+
+
+ .gitignore                                         |     21 +
+ CONTEXTO_CODEX_PARTY_M_AVANCE2.md                  |    213 +
+ GUIA_EJECUCION.md                                  |    106 +
+ README.md                                          |    178 +
+ config/settings.yaml                               |     34 +
+ docs/aportes_estudiante.yaml                       |     66 +
+ docs/arquitectura_y_modulos.md                     |     42 +
+ docs/auditoria_entrega.md                          |     45 +
+ docs/bitacora.md                                   |     17 +
+ docs/decisiones_tecnicas.md                        |     38 +
+ docs/declaracion_autoria_ia.md                     |     41 +
+ docs/exploracion_inicial.md                        |     38 +
+ docs/flujo_general.md                              |     24 +
+ docs/nota_metodologica_ia.md                       |      5 +
+ docs/pendientes_para_revisar.md                    |     16 +
+ docs/registro_errores_ajustes.md                   |     19 +
+ docs/rubrica_y_evidencias.md                       |     21 +
+ .../Avance_2_Party-M_documental_revisado.docx      |    Bin 0 -> 1656607 bytes
+ .../PF_GalindoSanchez_HiramRafael_Party-M.docx     |    Bin 0 -> 3762517 bytes
+ evidencias/01_ejecucion_main.txt                   |     54 +
+ evidencias/02_pruebas_unitarias.txt                |     28 +
+ evidencias/03_versiones.txt                        |     15 +
+ evidencias/capturas/01_main.png                    |    Bin 0 -> 355076 bytes
+ evidencias/capturas/02_pruebas.png                 |    Bin 0 -> 167738 bytes
+ evidencias/capturas/03_notebook.png                |    Bin 0 -> 93008 bytes
+ import pandas as pd.py                             |     24 +
+ main.py                                            |     67 +
+ notebooks/Party-M_proyecto_final.ipynb             |   3477 +
+ .../figures/comparacion_modelos_clasificacion.png  |    Bin 0 -> 65107 bytes
+ outputs/logs/pipeline.log                          |    174 +
+ outputs/models/modelo_clasificacion.joblib         |    Bin 0 -> 14947441 bytes
+ outputs/reports/cleaning_log.csv                   |     33 +
+ outputs/reports/experimentos.csv                   |     14 +
+ outputs/reports/figuras_interpretacion.md          |    103 +
+ outputs/reports/importancia_variables.csv          |     31 +
+ outputs/reports/metricas_clasificacion.csv         |      5 +
+ outputs/reports/metricas_regresion.csv             |      4 +
+ outputs/reports/quality_issues.csv                 |      5 +
+ outputs/reports/recomendaciones.md                 |     45 +
+ outputs/reports/run_report.md                      |    175 +
+ outputs/reports/run_report_avance2.md              |     85 +
+ outputs/reports/segmentacion_comparacion.csv       |      3 +
+ outputs/reports/segmentacion_seleccion_k.csv       |      8 +
+ outputs/reports/segmentos_resumen.csv              |      3 +
+ outputs/reports/summary.json                       |    842 +
+ outputs/reports/summary_avance2.json               |     84 +
+ outputs/reports/umbrales_alerta.csv                |     18 +
+ .../reports/validacion_cruzada_clasificacion.csv   |      5 +
+ outputs/reports/validacion_cruzada_regresion.csv   |      4 +
+ pytest.ini                                         |      4 +
+ requirements.txt                                   |     13 +
+ scripts/build_entrega.py                           |     69 +
+ scripts/build_notebook.py                          |    188 +
+ scripts/complete_avance2_docx.py                   |    200 +
+ scripts/generate_architecture_diagram.py           |     61 +
+ scripts/generate_avance2_docx.py                   |    402 +
+ scripts/generate_reporte_final_docx.py             |    836 +
+ scripts/homologate_evidence_docx.py                |    312 +
+ scripts/run_avance2.py                             |    102 +
+ scripts/run_avance2.sh                             |      9 +
+ scripts/run_cleaning_evidence.py                   |     35 +
+ scripts/run_cleaning_evidence.sh                   |     15 +
+ scripts/run_pipeline.sh                            |     16 +
+ scripts/run_tests.sh                               |     13 +
+ scripts/run_validation_evidence.py                 |     39 +
+ scripts/run_validation_evidence.sh                 |     15 +
+ scripts/setup_avance2.sh                           |     10 +
+ scripts/setup_project.sh                           |     15 +
+ src/__init__.py                                    |      1 +
+ src/party_m/__init__.py                            |      3 +
+ src/party_m/config.py                              |     85 +
+ src/party_m/data_cleaner.py                        |    288 +
+ src/party_m/data_loader.py                         |     48 +
+ src/party_m/data_validator.py                      |    147 +
+ src/party_m/experiments.py                         |    103 +
+ src/party_m/explorando.py                          |     18 +
+ src/party_m/exploratory.py                         |    240 +
+ src/party_m/feature_builder.py                     |    254 +
+ src/party_m/figures.py                             |     53 +
+ src/party_m/insights.py                            |    201 +
+ src/party_m/logging_utils.py                       |     26 +
+ src/party_m/model_evaluator.py                     |     96 +
+ src/party_m/model_trainer.py                       |    278 +
+ src/party_m/model_visualizer.py                    |    321 +
+ src/party_m/pipeline.py                            |    284 +
+ src/party_m/preprocessing.py                       |    214 +
+ src/party_m/report_generator.py                    |    103 +
+ src/party_m/segmentation.py                        |    154 +
+ tests/test_data_cleaner.py                         |     79 +
+ tests/test_data_validator.py                       |     24 +
+ tests/test_feature_builder.py                      |     95 +
+ tests/test_modeling.py                             |     89 +
+ 120 files changed, 415097 insertions(+)
